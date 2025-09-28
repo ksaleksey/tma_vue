@@ -1,15 +1,33 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+<!--  <img alt="Vue logo" src="./assets/logo.png">-->
+  <Header @component-clicked="clickHandler" msg="AppHeader"/>
+  <Body msg="init body"/>
+  <Footer msg="init footer"/>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import AppHeader from './components/AppHeader.vue'
+import AppBody from './components/AppBody.vue'
+import AppFooter from './components/AppFooter.vue'
 
 export default {
   name: 'App',
+  data() {
+    return {
+      name: 'app'
+    }
+  },
+  methods: {
+    clickHandler(event){
+      console.log(event)
+
+    }
+  },
+  computed: {
+
+  },
   components: {
-    HelloWorld
+    Body: AppBody, Header: AppHeader, Footer: AppFooter
   }
 }
 </script>
